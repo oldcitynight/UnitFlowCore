@@ -1,0 +1,35 @@
+name: CI (3-OS)
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        shell: bash
+        run: npm install --no-audit --no-fund
+      - name: Run UnitFlowCore test suite
+        shell: bash
+        run: npm test
+      - name: Dry-run npm pack
+        shell: bash
+        run: npm pack --dry-run

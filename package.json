@@ -1,0 +1,86 @@
+{
+  "name": "unitflow-core",
+  "version": "0.1.0-rc2",
+  "description": "Host-independent recursive unit workflows, contracts, context and durable state transitions",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "os": [
+    "linux",
+    "win32",
+    "darwin"
+  ],
+  "keywords": [
+    "unitflow",
+    "workflow",
+    "orchestration",
+    "agent",
+    "audit",
+    "verification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oldcitynight/UnitFlowCore.git"
+  },
+  "homepage": "https://github.com/oldcitynight/UnitFlowCore#readme",
+  "bugs": {
+    "url": "https://github.com/oldcitynight/UnitFlowCore/issues"
+  },
+  "workflowCompatibilityEpoch": 1,
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./protocol": {
+      "types": "./protocol.d.ts",
+      "default": "./protocol.mjs"
+    },
+    "./package.json": "./package.json",
+    "./graph": "./graph/core.mjs",
+    "./graph/*": "./graph/*",
+    "./validation": "./graph/validation.mjs",
+    "./hierarchy": "./graph/hierarchy.mjs",
+    "./rules": "./graph/rules.mjs",
+    "./limits": "./graph/workflow-limits.mjs",
+    "./compatibility": "./graph/workflow-compatibility.mjs",
+    "./registry": "./graph/workflow-sdk.mjs",
+    "./node-script-loader": "./graph/workflow-script.mjs",
+    "./view-model": "./engine/view-model.mjs",
+    "./view-model-browser": "./engine/view-model-browser.mjs",
+    "./workflow-sdk": {
+      "types": "./engine/workflow/sdk.d.ts",
+      "default": "./engine/workflow/runtime.mjs"
+    },
+    "./roles": {
+      "types": "./engine/workflow/roles.d.ts",
+      "default": "./engine/workflow/roles.mjs"
+    },
+    "./testing/reference-host": "./testing/reference-host.mjs",
+    "./engine/*": "./engine/*",
+    "./resources/*": "./engine/*"
+  },
+  "dependencies": {
+    "acorn": "8.19.0",
+    "semver": "7.8.6",
+    "zod": "4.6.7"
+  },
+  "files": [
+    "index.mjs",
+    "protocol.mjs",
+    "protocol.d.ts",
+    "PROTOCOL.md",
+    "graph",
+    "engine",
+    "scripts",
+    "testing",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "unitflow-profile": "./scripts/workflow-profile.mjs",
+    "unitflow-script-archive": "./scripts/workflow-script-archive.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

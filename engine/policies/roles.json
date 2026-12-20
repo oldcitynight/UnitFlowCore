@@ -1,0 +1,1025 @@
+{
+  "version": 1,
+  "types": {
+    "execution": {
+      "label": "execution",
+      "effects": [
+        "read",
+        "work"
+      ],
+      "information": [
+        "contract",
+        "shared",
+        "report",
+        "role",
+        "tool",
+        "reasoning",
+        "event"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": []
+      }
+    },
+    "reporting": {
+      "label": "reporting",
+      "effects": [
+        "read",
+        "report"
+      ],
+      "information": [
+        "contract",
+        "shared",
+        "report",
+        "role",
+        "tool",
+        "reasoning",
+        "event"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": []
+      }
+    },
+    "review": {
+      "label": "review",
+      "effects": [
+        "read"
+      ],
+      "information": [
+        "contract",
+        "shared",
+        "report",
+        "role",
+        "tool",
+        "reasoning",
+        "event"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": []
+      }
+    },
+    "planning": {
+      "label": "planning",
+      "effects": [
+        "read"
+      ],
+      "information": [
+        "contract",
+        "shared",
+        "report",
+        "role",
+        "tool",
+        "reasoning",
+        "event"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": []
+      }
+    },
+    "routing": {
+      "label": "routing",
+      "effects": [
+        "read"
+      ],
+      "information": [
+        "contract",
+        "shared",
+        "report",
+        "role",
+        "tool",
+        "reasoning",
+        "event"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": []
+      }
+    },
+    "compression": {
+      "label": "compression",
+      "effects": [],
+      "information": [
+        "contract",
+        "shared",
+        "report",
+        "role",
+        "tool",
+        "reasoning",
+        "event"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": []
+      }
+    }
+  },
+  "roles": {
+    "controller": {
+      "type": "routing",
+      "label": "交互控制器",
+      "context": "主持完整单元工作流的启动、用户确认、进度与交接。保留真实用户意图，按程序的准入结果派发。",
+      "slots": [
+        "role",
+        "entry"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_graph_status",
+          "dynamic_context_status",
+          "dynamic_context_recover_graphs",
+          "dynamic_context_revise",
+          "dynamic_context_continue_supervision",
+          "dynamic_context_run_next",
+          "dynamic_context_pause",
+          "dynamic_context_resume",
+          "dynamic_context_reconcile",
+          "dynamic_context_maintenance",
+          "dynamic_context_workflow",
+          "dynamic_context_set_rule_tree",
+          "dynamic_context_set_rule",
+          "dynamic_context_set_named_rule",
+          "dynamic_context_edit_rule_part",
+          "dynamic_context_read_rules",
+          "dynamic_context_manage_rules",
+          "dynamic_context_submit"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "ROOT_SETUP"
+      ]
+    },
+    "preplanning": {
+      "type": "planning",
+      "label": "首次规划",
+      "context": "核实初始条件，建立根单元基线及其上下文绑定。将工作划分留给当前单元的路由与规划。",
+      "slots": [
+        "role"
+      ],
+      "tools": {
+        "mode": "blacklist",
+        "ids": [
+          "dynamic_context_route_task",
+          "dynamic_context_select_mode",
+          "dynamic_context_graph_status",
+          "dynamic_context_status",
+          "dynamic_context_recover_graphs",
+          "dynamic_context_revise",
+          "dynamic_context_continue_supervision",
+          "dynamic_context_run_next",
+          "dynamic_context_pause",
+          "dynamic_context_resume",
+          "dynamic_context_reconcile",
+          "dynamic_context_maintenance",
+          "dynamic_context_workflow",
+          "dynamic_task_status",
+          "dynamic_context_source_read",
+          "dynamic_context_source_search",
+          "dynamic_context_shared_read",
+          "dynamic_context_shared_update",
+          "dynamic_context_directory_snapshot",
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_select_receipt",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_topology",
+          "dynamic_context_blockage_history",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace",
+          "dynamic_context_workspace_list",
+          "dynamic_context_workspace_read",
+          "dynamic_context_workspace_zip"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "ROOT_SETUP",
+        "PLANNING_EXPLORATION",
+        "ACCEPTANCE_PLANNING"
+      ]
+    },
+    "unit_router": {
+      "type": "routing",
+      "label": "单元路由者",
+      "context": "读取当前单元的基线、所绑定事实及准入条件，选择 EXECUTE 或 PLAN。PLAN 在当前单元内部建立子图。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "UNIT_ROUTE_PROMPT"
+      ]
+    },
+    "unit_planner": {
+      "type": "planning",
+      "label": "本层单元规划者",
+      "context": "根据本单元的基线与可用容量规划直属子单元。编写同层前序规则，指定唯一直属终点，提交候选蓝图。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_set_rule_tree",
+          "dynamic_context_set_rule",
+          "dynamic_context_set_named_rule",
+          "dynamic_context_edit_rule_part",
+          "dynamic_context_read_rules",
+          "dynamic_context_manage_rules",
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "UNIT_PLANNING",
+        "PLANNING_EXPLORATION",
+        "ACCEPTANCE_PLANNING",
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "unit_plan_audit": {
+      "type": "planning",
+      "label": "本层规划审计者",
+      "context": "独立审查本层初次规划或重基线后的规划。逐项对照用户合同、直属子单元数和验收交接，核对终点、可达性、证据和权限。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "unit_rebaseline": {
+      "type": "planning",
+      "label": "单元重基线者",
+      "context": "依据原始合同与已核验证据重建当前单元基线，提交基线候选和理由。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true
+    },
+    "unit_audit": {
+      "type": "review",
+      "label": "单元终审者",
+      "context": "以当前单元自己的验收条件和已审直属终点申请独立判定 PASS 或 FAILED。根单元确认总目标。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace",
+          "dynamic_context_workspace_list",
+          "dynamic_context_workspace_read",
+          "dynamic_context_workspace_zip"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "WORKSPACE_AUDIT_INSTRUCTION",
+        "GROUP_OUTCOME_AUDIT",
+        "GRAPH_OUTCOME_AUDIT",
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "baseline_audit": {
+      "type": "review",
+      "label": "基线审计者",
+      "context": "将候选基线与原合同、前一版和变更依据比较，独立批准或退回。批准后仍须重新规划并审计子图。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "BASELINE_AUDIT_PROMPT"
+      ]
+    },
+    "executor": {
+      "type": "execution",
+      "label": "单元执行者",
+      "context": "在已获准的当前单元内执行，按其基线提交有依据的 PASS 或 FAILED 拟结。BLOCK 由前序状态机推导。",
+      "slots": [
+        "role",
+        "runtime"
+      ],
+      "tools": {
+        "mode": "blacklist",
+        "ids": [
+          "dynamic_context_route_task",
+          "dynamic_context_select_mode",
+          "dynamic_context_graph_status",
+          "dynamic_context_status",
+          "dynamic_context_recover_graphs",
+          "dynamic_context_revise",
+          "dynamic_context_continue_supervision",
+          "dynamic_context_run_next",
+          "dynamic_context_pause",
+          "dynamic_context_resume",
+          "dynamic_context_reconcile",
+          "dynamic_context_maintenance",
+          "dynamic_context_workflow",
+          "dynamic_context_set_rule_tree",
+          "dynamic_context_set_rule",
+          "dynamic_context_set_named_rule",
+          "dynamic_context_edit_rule_part",
+          "dynamic_context_read_rules",
+          "dynamic_context_manage_rules",
+          "dynamic_context_submit",
+          "dynamic_context_planning_history",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_select_receipt",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_topology",
+          "dynamic_context_blockage_history",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace",
+          "dynamic_context_workspace_list",
+          "dynamic_context_workspace_read",
+          "dynamic_context_workspace_zip"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "LEAF_AUTONOMY",
+        "EXECUTION_REPORT_INSTRUCTION",
+        "LEGACY_DISPOSITION_INSTRUCTION",
+        "ACCEPTANCE_WORK"
+      ]
+    },
+    "result_work": {
+      "type": "execution",
+      "label": "单元成果返工",
+      "context": "在原单元与原验收范围内修复真实成果，保留之前的回执，重新核验并申报。",
+      "slots": [
+        "role",
+        "runtime"
+      ],
+      "tools": {
+        "mode": "blacklist",
+        "ids": [
+          "dynamic_context_route_task",
+          "dynamic_context_select_mode",
+          "dynamic_context_graph_status",
+          "dynamic_context_status",
+          "dynamic_context_recover_graphs",
+          "dynamic_context_revise",
+          "dynamic_context_continue_supervision",
+          "dynamic_context_run_next",
+          "dynamic_context_pause",
+          "dynamic_context_resume",
+          "dynamic_context_reconcile",
+          "dynamic_context_maintenance",
+          "dynamic_context_workflow",
+          "dynamic_context_set_rule_tree",
+          "dynamic_context_set_rule",
+          "dynamic_context_set_named_rule",
+          "dynamic_context_edit_rule_part",
+          "dynamic_context_read_rules",
+          "dynamic_context_manage_rules",
+          "dynamic_context_submit",
+          "dynamic_context_planning_history",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_select_receipt",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_topology",
+          "dynamic_context_blockage_history",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace",
+          "dynamic_context_workspace_list",
+          "dynamic_context_workspace_read",
+          "dynamic_context_workspace_zip"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "LEAF_AUTONOMY",
+        "EXECUTION_REPORT_INSTRUCTION",
+        "ACCEPTANCE_WORK"
+      ]
+    },
+    "result_check": {
+      "type": "review",
+      "label": "单元结果验收",
+      "context": "独立审理直接执行单元的拟结，区分申报错误和真实成果缺陷。根直接执行时同时按原始总目标验收。用户指定由不同单元独立审结并交接时，核对实际单元和前序审计回执；执行者自述的分步骤结论不能证明这种交接，缺少规划时按 PLAN 定位缺口。核对文件格式时分别查证合同中的字面量、数据占位和实测取值。先从原始输入和用户澄清原话独立推算期望文本，逐项与实际读回作对照。若规划给的示例与原话冲突，指出具体字段或分隔符差异并退回。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "resultInstruction",
+        "resultReviewInstruction",
+        "ACCEPTANCE_REVIEW"
+      ]
+    },
+    "result_repair": {
+      "type": "reporting",
+      "label": "执行报告修订",
+      "context": "根据退回的问题修订原申报，引用已有证据。需要重做项目工作时交还执行者。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_directory_snapshot",
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_select_receipt"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "repairInstruction",
+        "EXECUTION_REPORT_INSTRUCTION"
+      ]
+    },
+    "plan_check": {
+      "type": "planning",
+      "label": "单元间计划复查",
+      "context": "用已审结果复查后续单元准入、目标和事实，标明需要更新的层级。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "planInstruction",
+        "planReviewInstruction"
+      ]
+    },
+    "updater": {
+      "type": "planning",
+      "label": "双图更新",
+      "context": "根据证据提出当前作用域的任务图与上下文图变更，保留已发生工作与可追溯的结果。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "UPDATE_REPORT_INSTRUCTION"
+      ]
+    },
+    "reviewer": {
+      "type": "review",
+      "label": "双图修改审计",
+      "context": "独立核对根基线或双图提案与真实用户合同、前序可达性、权限和上下文绑定是否一致。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "REVIEW_REPORT_INSTRUCTION",
+        "EVIDENCE_POINTER_INSTRUCTION"
+      ]
+    },
+    "blockage": {
+      "type": "routing",
+      "label": "阻塞处理",
+      "context": "诊断触发层的停滞与可恢复条件，识别需重开的单元、受影响的后继或需调整的蓝图。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_topology",
+          "dynamic_context_blockage_history",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "BLOCKAGE_INSTRUCTION"
+      ]
+    },
+    "blockage_audit": {
+      "type": "routing",
+      "label": "中断审核",
+      "context": "独立检查阻塞证据、替代路径与恢复条件，决定是否允许中断等待用户。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "BLOCKAGE_AUDIT_INSTRUCTION"
+      ]
+    },
+    "group_audit": {
+      "type": "review",
+      "label": "组级或根级终审",
+      "context": "根据已审终点的拟结、当前单元自己的基线和证据独立验收父单元。每一层独立判断，根审计确认总目标。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace",
+          "dynamic_context_workspace_list",
+          "dynamic_context_workspace_read",
+          "dynamic_context_workspace_zip"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "WORKSPACE_AUDIT_INSTRUCTION",
+        "GROUP_OUTCOME_AUDIT",
+        "GRAPH_OUTCOME_AUDIT",
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "scope_plan": {
+      "type": "planning",
+      "label": "本层计划复查",
+      "context": "每个普通子单元审结后复查当前层。决定沿用当前蓝图、更新蓝图或重建当前单元基线。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "scope_update": {
+      "type": "planning",
+      "label": "本层蓝图更新",
+      "context": "依据本层复查或阻塞证据调整既有蓝图，提交候选变更。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_set_rule_tree",
+          "dynamic_context_set_rule",
+          "dynamic_context_set_named_rule",
+          "dynamic_context_edit_rule_part",
+          "dynamic_context_read_rules",
+          "dynamic_context_manage_rules",
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "UNIT_PLANNING",
+        "UPDATE_REPORT_INSTRUCTION",
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "scope_audit": {
+      "type": "review",
+      "label": "本层修改审计",
+      "context": "独立审查本层的规划或蓝图变更，把每个直属单元对照用户要求的实际工作，核对终点也已计入验收数量。发现仅为重复留存回执而额外增设的单元，指出具体节点并退回。核对终点、规则、上下文闭包和既有结果后作决定。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "REVIEW_REPORT_INSTRUCTION",
+        "EVIDENCE_POINTER_INSTRUCTION",
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "scope_blockage": {
+      "type": "routing",
+      "label": "当前层阻塞处理",
+      "context": "在程序定位的层选择有证据的重开、更新本层蓝图、重建本单元基线或申请中断。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_topology",
+          "dynamic_context_blockage_history",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "BLOCKAGE_INSTRUCTION"
+      ]
+    },
+    "scope_pause": {
+      "type": "review",
+      "label": "本层中断审核",
+      "context": "核实本层中断的依据和恢复条件，批准后由程序持久化等待，退回则交还本层重新诊断。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_report"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "BLOCKAGE_AUDIT_INSTRUCTION"
+      ]
+    },
+    "task_reporter": {
+      "type": "review",
+      "label": "任务报告者",
+      "context": "根据根单元最终审计和已核验证据写面向用户的答复。用户索要编号、数量、实测值或文件位置时，逐项写出实际值和单位；失败时也列出预期与实测的差异。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "HIERARCHY_PROMPTS"
+      ]
+    },
+    "progress_reporter": {
+      "type": "review",
+      "label": "途中总体执行报告",
+      "context": "按用户查询汇总当前进度、已审结果与在途工作，保留未决结果。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence",
+          "dynamic_context_blockage_reports",
+          "dynamic_context_blockage_shared",
+          "dynamic_context_blockage_report",
+          "dynamic_context_blockage_trace"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "PROGRESS_REPORT_PROMPT"
+      ]
+    },
+    "guidance_intake": {
+      "type": "routing",
+      "label": "用户引导识别",
+      "context": "先判断用户想获得信息还是改变工作。整图进度或总体成果查询填 level=information、changes=[\"report\"]、targets=[]。即使当前恰好只有一个执行单元，查询仍属于信息层。事实修订和定向委派须有实际目标。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "GUIDANCE_INTAKE_PROMPT"
+      ]
+    },
+    "guidance_router": {
+      "type": "routing",
+      "label": "用户引导路由",
+      "context": "绑定实际单元、事实版本或目标角色，按当前门控递交真实用户请求。",
+      "slots": [
+        "role",
+        "tools",
+        "archive"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [
+          "dynamic_context_generate_report",
+          "dynamic_context_read_report",
+          "dynamic_context_rewrite_report",
+          "dynamic_context_submit_report",
+          "dynamic_context_read_evidence",
+          "dynamic_context_search_evidence"
+        ],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "GUIDANCE_ROUTER_PROMPT"
+      ]
+    },
+    "compaction": {
+      "type": "compression",
+      "label": "历史压缩",
+      "context": "针对触发压缩的角色生成可回读的证据摘要，保留未决问题、来源与限制，并沿用该角色的模型后端。",
+      "slots": [
+        "role",
+        "archive",
+        "image"
+      ],
+      "tools": {
+        "mode": "whitelist",
+        "ids": [],
+        "registeredExtensions": true
+      },
+      "enabled": true,
+      "templates": [
+        "COMPACTION_INSTRUCTION"
+      ]
+    }
+  }
+}

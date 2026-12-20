@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "roles": {
+    "controller": "whitelist",
+    "preplanning": "blacklist",
+    "unit_planner": "whitelist",
+    "unit_plan_audit": "whitelist",
+    "unit_rebaseline": "whitelist",
+    "unit_audit": "whitelist",
+    "unit_router": "whitelist",
+    "baseline_audit": "whitelist",
+    "executor": "blacklist",
+    "result_work": "blacklist",
+    "result_check": "whitelist",
+    "result_repair": "whitelist",
+    "plan_check": "whitelist",
+    "updater": "whitelist",
+    "reviewer": "whitelist",
+    "blockage": "whitelist",
+    "blockage_audit": "whitelist",
+    "group_audit": "whitelist",
+    "scope_plan": "whitelist",
+    "scope_update": "whitelist",
+    "scope_audit": "whitelist",
+    "scope_blockage": "whitelist",
+    "scope_pause": "whitelist",
+    "task_reporter": "whitelist",
+    "progress_reporter": "whitelist",
+    "guidance_intake": "whitelist",
+    "guidance_router": "whitelist",
+    "compaction": "whitelist"
+  },
+  "catalog": [
+    {
+      "family": "workflow_control",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_route_task",
+        "dynamic_context_select_mode"
+      ],
+      "roles": [],
+      "reason": "旧启动工具开发中暂不可用。用户可输入 /task-graph 选择任务图模式。"
+    },
+    {
+      "family": "workflow_control",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_graph_status",
+        "dynamic_context_status",
+        "dynamic_context_recover_graphs",
+        "dynamic_context_revise",
+        "dynamic_context_continue_supervision",
+        "dynamic_context_run_next",
+        "dynamic_context_pause",
+        "dynamic_context_resume",
+        "dynamic_context_reconcile",
+        "dynamic_context_maintenance",
+        "dynamic_context_workflow"
+      ],
+      "roles": [
+        "controller"
+      ],
+      "reason": "只有交互控制层可调度或维护工作流，内建角色只返回其报告。"
+    },
+    {
+      "family": "rule_authoring",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_set_rule_tree",
+        "dynamic_context_set_rule",
+        "dynamic_context_set_named_rule",
+        "dynamic_context_edit_rule_part",
+        "dynamic_context_read_rules",
+        "dynamic_context_manage_rules"
+      ],
+      "roles": [
+        "controller",
+        "preplanning",
+        "scope_update",
+        "unit_planner"
+      ],
+      "reason": "编写、读取与确认当前工作流或获准规划层的前序规则草稿。"
+    },
+    {
+      "family": "initial_blueprint",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_submit"
+      ],
+      "roles": [
+        "controller",
+        "preplanning"
+      ],
+      "reason": "首次双图只能经专用提交入口；后续更新由更新与审计事务完成。"
+    },
+    {
+      "family": "planning_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_planning_history"
+      ],
+      "roles": [
+        "preplanning"
+      ],
+      "reason": "只读当前规划绑定的启用前讨论快照，分页回查方案、用户确认与工具证据，不授予额外任务权限。"
+    },
+    {
+      "family": "bound_execution_context",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_task_status",
+        "dynamic_context_source_read",
+        "dynamic_context_source_search",
+        "dynamic_context_shared_read",
+        "dynamic_context_shared_update"
+      ],
+      "roles": [
+        "executor",
+        "result_work"
+      ],
+      "reason": "仅绑定叶中的状态、原始证据和共享事实；共享更新不会获得改图权限。"
+    },
+    {
+      "family": "directory_identity",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_directory_snapshot"
+      ],
+      "roles": [
+        "executor",
+        "result_work",
+        "result_repair"
+      ],
+      "reason": "执行或申报补正可以获取成果目录身份；审计者使用程序提供的静态校验。"
+    },
+    {
+      "family": "role_declaration",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_generate_report",
+        "dynamic_context_read_report",
+        "dynamic_context_rewrite_report",
+        "dynamic_context_submit_report"
+      ],
+      "roles": [
+        "unit_router",
+        "baseline_audit",
+        "executor",
+        "result_work",
+        "result_check",
+        "result_repair",
+        "plan_check",
+        "updater",
+        "reviewer",
+        "blockage",
+        "blockage_audit",
+        "group_audit",
+        "scope_plan",
+        "scope_update",
+        "scope_audit",
+        "scope_blockage",
+        "scope_pause",
+        "task_reporter",
+        "progress_reporter",
+        "guidance_intake",
+        "guidance_router",
+        "unit_planner",
+        "unit_plan_audit",
+        "unit_rebaseline",
+        "unit_audit"
+      ],
+      "reason": "只生成、检查和局部修改该角色的申报草稿，不能变更成果或代替审计。"
+    },
+    {
+      "family": "role_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_read_evidence",
+        "dynamic_context_search_evidence"
+      ],
+      "roles": [
+        "unit_router",
+        "baseline_audit",
+        "result_check",
+        "result_repair",
+        "plan_check",
+        "updater",
+        "reviewer",
+        "blockage",
+        "blockage_audit",
+        "group_audit",
+        "scope_plan",
+        "scope_update",
+        "scope_audit",
+        "scope_blockage",
+        "scope_pause",
+        "task_reporter",
+        "progress_reporter",
+        "guidance_intake",
+        "guidance_router",
+        "unit_planner",
+        "unit_plan_audit",
+        "unit_rebaseline",
+        "unit_audit"
+      ],
+      "reason": "只检索本次角色已经装配并封存的输入。"
+    },
+    {
+      "family": "execution_receipt",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_select_receipt"
+      ],
+      "roles": [
+        "result_repair"
+      ],
+      "reason": "从既有执行证据中选择申报引用，不制造测试结果。"
+    },
+    {
+      "family": "workflow_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_blockage_reports",
+        "dynamic_context_blockage_shared"
+      ],
+      "roles": [
+        "blockage",
+        "group_audit",
+        "scope_plan",
+        "scope_update",
+        "scope_blockage",
+        "task_reporter",
+        "progress_reporter",
+        "unit_planner",
+        "unit_rebaseline",
+        "unit_audit"
+      ],
+      "reason": "只读当前工作流/当前层暴露的报告和证据目录。"
+    },
+    {
+      "family": "workflow_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_blockage_topology"
+      ],
+      "roles": [
+        "blockage",
+        "scope_blockage"
+      ],
+      "reason": "全图阻塞处理者可读取本工作流的根或指定组的拓扑、依赖与处置状态。"
+    },
+    {
+      "family": "workflow_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_blockage_history"
+      ],
+      "roles": [
+        "blockage",
+        "scope_blockage"
+      ],
+      "reason": "按需查阅本工作流的阻塞处理、计划复查、更新判定及审计记录。"
+    },
+    {
+      "family": "workflow_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_blockage_report"
+      ],
+      "roles": [
+        "blockage",
+        "group_audit",
+        "scope_plan",
+        "scope_update",
+        "scope_blockage",
+        "task_reporter",
+        "progress_reporter",
+        "result_check",
+        "plan_check",
+        "updater",
+        "reviewer",
+        "scope_audit",
+        "blockage_audit",
+        "scope_pause",
+        "unit_planner",
+        "unit_plan_audit",
+        "unit_rebaseline",
+        "unit_audit"
+      ],
+      "reason": "只读本角色已获准的报告或索引原文；审计角色不能借此读取整份工作流或执行记录。"
+    },
+    {
+      "family": "private_execution_evidence",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_blockage_trace"
+      ],
+      "roles": [
+        "blockage",
+        "group_audit",
+        "scope_update",
+        "scope_blockage",
+        "task_reporter",
+        "progress_reporter",
+        "unit_planner",
+        "unit_rebaseline",
+        "unit_audit"
+      ],
+      "reason": "计划复查默认只看成果报告；更新、终审、阻塞和总结角色可按需核实本层私有轨迹。"
+    },
+    {
+      "family": "final_artifact_inspection",
+      "origin": "dynamic-context",
+      "tools": [
+        "dynamic_context_workspace_list",
+        "dynamic_context_workspace_read",
+        "dynamic_context_workspace_zip"
+      ],
+      "roles": [
+        "group_audit",
+        "unit_audit"
+      ],
+      "reason": "组级和根级终审核验原始成果；路径与只读权限继续受宿主约束。"
+    }
+  ]
+}
